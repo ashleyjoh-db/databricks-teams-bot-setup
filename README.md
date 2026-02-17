@@ -71,6 +71,18 @@ bash setup_azure_teams_bot.sh [--dry-run] <config-file>
 | Teams Channel | — | Enabled on the bot |
 | OAuth Connection | `{PREFIX}-oauth` | AAD v2, `access_as_user` scope |
 
+## Microsoft Graph Permissions
+
+The script configures three delegated [Microsoft Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-reference) using their well-known GUIDs:
+
+| GUID | Permission | Purpose |
+|---|---|---|
+| `64a6cdd6-aab1-4aaf-94b8-3cc8405e90d0` | `email` | Read user's email address |
+| `37f7f235-527c-4136-accd-4a02d197296e` | `openid` | Sign users in |
+| `14dad69e-099b-42c9-810b-d002981feec1` | `profile` | Read user's basic profile |
+
+These are standard Microsoft-published IDs, not secrets. The script also creates a custom `access_as_user` scope on the app registration for the Bot Framework OAuth flow.
+
 ## After the Script Completes
 
 The script prints a federation policy command at the end. You **must** run it manually with the Databricks CLI:
